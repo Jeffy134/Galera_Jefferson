@@ -17,6 +17,9 @@
   .navbar #logo {
     font-size: 20px;
   }
+  .menu-bar {
+    display: block;
+  }
   .image-section {
     grid-column: 1;
     padding: 20px;
@@ -41,6 +44,7 @@
   .footer {
     height: 5vh;
   }
+ 
 }
 
 @media (max-width: 480px) {
@@ -60,5 +64,5 @@
   .text-section .my_quote {
     font-size: 18px;
   }
-
-}
+  
+ }

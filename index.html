@@ -4,27 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Portfolio</title>
-   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="media.css">
 </head>
 <body>
 
   <div class="grid-container">
-
     <div class="navbar">
       <div id="logo">MY PORTFOLIO</div>
-       <input type="checkbox" id="menu-toggle" />
-
-      
-      <label for="menu-toggle" class="menu-icon">☰</label>
-
-      <ul>
-        <li><a href="#">HOME</a></li>
-        <li><a href="#">ABOUT</a></li>
-        <li><a href="#">CONTACT US</a></li>
-      
+      <div class="menu-bar" id="menu-bar">☰</div>
+      <ul id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="contact.html">CONTACT US</a></li>
       </ul>
     </div>
 
@@ -34,16 +26,35 @@
 
     <div class="text-section">
       <ul>
-        
         <li class="my_name"><strong>HI I'M JEFFERSON B. GALERA</strong></li>
-         <li class="my_role">3rd YEAR BSINT STUDENT</li>
+        <li class="my_role">3rd YEAR BSIT STUDENT</li>
         <li class="my_quote">"You are braver than you believe, stronger than you seem, and smarter than you think."</li>
       </ul>
     </div>
     
     <div class="footer"></div>
-
   </div>
+
+   <script>
+    const menuBar = document.getElementById('menu-bar');
+    const navLinks = document.getElementById('nav-links');
+    menuBar.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', e => {
+        if (link.getAttribute('href').endsWith('.html')) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => {
+            window.location = link.href;
+          }, 400); 
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>

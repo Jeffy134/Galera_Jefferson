@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="jeff">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grid-container">
+    <div class="navbar">
+      <div id="logo">MY PORTFOLIO</div>
+      <div class="menu-bar" id="menu-bar">☰</div>
+      <ul id="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="contact.html">CONTACT US</a></li>
+      </ul>
+    </div>
+
+  
+    <div class="text-section" style="grid-column: 1 / -1;">
+  <ul>
+    <li class="my_name">Contact Me</li>
+    <li class="my_role">Feel free to reach out for collaborations or questions!</li>
+    <li class="my_quote">
+      <h2>CONTACT IN THIS DOWN BELOW</h2>
+      <p>Gmail: 
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=new" target="_blank">
+          galerajeff052@gmail.com
+        </a>
+      </p>
+      <p>Facebook: 
+        <a href="https://www.facebook.com/galera.jeff" target="_blank">
+          Galera Jeff
+        </a>
+      </p>
+      <p>Phone: +63 9506492197</p>
+    </li>
+  </ul>
+</div>
+
+
+    <div class="footer"></div>
+  </div>
+
+   <script>
+    const menuBar = document.getElementById('menu-bar');
+    const navLinks = document.getElementById('nav-links');
+    menuBar.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', e => {
+        if (link.getAttribute('href').endsWith('.html')) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => {
+            window.location = link.href;
+          }, 400);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
